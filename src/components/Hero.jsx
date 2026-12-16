@@ -70,26 +70,7 @@ export default function Hero() {
     return () => clearInterval(id);
   }, [revealed]);
 
-  useEffect(() => {
-    const el = heroRef.current;
-    if (!el) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.intersectionRatio === 0) {
-          hasLeftViewRef.current = true;
-        } else if (hasLeftViewRef.current && entry.intersectionRatio >= 0.5) {
-          hasLeftViewRef.current = false;
-          handleReplay();
-        }
-      },
-      { threshold: [0, 0.5] }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [handleReplay]);
 
   return (
     <main ref={heroRef} className="hero">
