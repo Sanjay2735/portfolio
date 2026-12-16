@@ -619,6 +619,7 @@ body {
     bottom: auto;
     transform: none;
     width: 100%;
+    margin-top: clamp(78px, 13dvh, 110px);
     display: flex;
     justify-content: center;
     align-items: center;
