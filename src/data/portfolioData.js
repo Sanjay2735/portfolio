@@ -42,27 +42,18 @@ export const portfolio = {
   ],
   experience: [
     {
-      role: 'Full Stack Intern',
-      company: 'Demo Tech',
-      duration: '2 months',
-      work: 'Built dashboard pages and APIs.',
-    },
-    {
-      role: 'Backend Intern',
-      company: 'Sample Labs',
-      duration: '1 month',
-      work: 'Developed product order modules.',
+      role: 'Full Stack Developer Intern',
+      company: 'Wentrite Private Limited',
+      duration: 'Aug–Nov 2026 · 3 months',
+      work: 'Built React interfaces, integrated REST APIs, and documented workflows and test cases.',
     },
   ],
   education: {
-    degree: 'B.Tech CSE',
-    college: 'Demo Engineering College',
-    year: '2027',
+    degree: 'Final-year B.Tech student',
+    college: 'Computer Science and Business Systems (CSBS)',
+    year: '',
   },
-  certifications: [
-    'Sample Web Development Certificate',
-    'Sample Cloud Basics Certificate',
-  ],
+  certifications: [],
   skills: [
     'JavaScript',
     'Java',

@@ -70,6 +70,12 @@ export default function SelectedWorkSection() {
     setDragX(0);
   };
 
+  const handlePointerCancel = () => {
+    lockDirRef.current = null;
+    setIsDragging(false);
+    setDragX(0);
+  };
+
   const handleKeyDown = (e) => {
     if (e.key === 'ArrowRight') {
       e.preventDefault();
@@ -108,7 +114,7 @@ export default function SelectedWorkSection() {
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
-          onPointerCancel={handlePointerUp}
+          onPointerCancel={handlePointerCancel}
         >
           <div className="coverflow__stage">
             {projects.map((project, idx) => {

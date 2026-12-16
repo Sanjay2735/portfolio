@@ -31,6 +31,41 @@ export default function ExpertiseProcessSection() {
   const processRef = useRef(null);
   const [processVisible, setProcessVisible] = useState(false);
   const [hoveredStep, setHoveredStep] = useState(null);
+  const [mobileTab, setMobileTab] = useState(0);
+
+  const mobileTabs = [
+    ...portfolio.expertise.map((item, idx) => ({
+      id: item.title.toLowerCase(),
+      label: item.title,
+      icon: EXPERTISE_ICONS[idx % EXPERTISE_ICONS.length],
+      heading: item.title,
+      content: <p>{item.items}</p>,
+    })),
+    {
+      id: 'experience',
+      label: 'Experience',
+      icon: '💼',
+      heading: 'Experience',
+      content: portfolio.experience.map((exp) => (
+        <div key={exp.role + exp.company} className="resume-entry">
+          <strong>{exp.role}</strong> — {exp.company} ({exp.duration})
+          <p>{exp.work}</p>
+        </div>
+      )),
+    },
+    {
+      id: 'education',
+      label: 'Education',
+      icon: '🎓',
+      heading: 'Education',
+      content: (
+        <div className="resume-entry">
+          <strong>{degree}</strong> — {college}
+          {year ? <p>Class of {year}</p> : null}
+        </div>
+      ),
+    },
+  ];
 
   useEffect(() => {
     const el = processRef.current;
@@ -88,15 +123,19 @@ export default function ExpertiseProcessSection() {
 
             <div className="resume-block">
               <h3 className="resume-block__label">
-                EDUCATION &amp; CERTIFICATIONS
+                {portfolio.certifications.length > 0
+                  ? 'EDUCATION & CERTIFICATIONS'
+                  : 'EDUCATION'}
               </h3>
               <div className="resume-entry">
                 <strong>{degree}</strong> — {college}
-                <p>Class of {year}</p>
+                {year ? <p>Class of {year}</p> : null}
               </div>
-              <div className="resume-entry">
-                <p>{portfolio.certifications.join(' • ')}</p>
-              </div>
+              {portfolio.certifications.length > 0 && (
+                <div className="resume-entry">
+                  <p>{portfolio.certifications.join(' • ')}</p>
+                </div>
+              )}
             </div>
           </div>
         </div>

@@ -20,10 +20,10 @@ export default function App() {
   return (
     <>
       <Hero />
-      <SelectedWorkSection />
       <ExpertiseProcessSection />
       <SkillsShowcaseSection />
       <EditorialShowcaseSection />
+      <SelectedWorkSection />
       <ServiceShowcaseSection />
       <FooterSection />
     </>
