@@ -989,7 +989,7 @@
   perspective: 1200px;
   padding: 24px 0 36px;
   cursor: grab;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
   outline: none;
   user-select: none;
 }
@@ -1155,9 +1155,45 @@
 }
 
 @media (max-width: 768px) {
+  .work-section .section-inner {
+    padding-bottom: 20px;
+  }
+
+  .about-section .section-inner {
+    padding-top: 20px;
+  }
+
+  .work-header {
+    margin-bottom: 20px;
+  }
+
+  .coverflow {
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .coverflow__stage {
+    height: 330px;
+  }
+
   .coverflow__card {
-    width: 260px;
-    height: 350px;
+    width: 82%;
+    max-width: 320px;
+    height: auto;
+    min-height: 310px;
+  }
+
+  .coverflow__visual {
+    height: 160px;
+    padding: 16px;
+  }
+
+  .coverflow__body {
+    padding: 16px;
+  }
+
+  .coverflow__controls {
+    margin-top: 16px;
   }
 }
 

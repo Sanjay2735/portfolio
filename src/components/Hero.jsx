@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import TopBar from './TopBar';
 import NameReveal from './NameReveal';
 import PersonVideo from './PersonVideo';
@@ -18,6 +18,8 @@ const EMBERS = Array.from({ length: 20 }, (_, i) => ({
 }));
 
 export default function Hero() {
+  const heroRef = useRef(null);
+  const hasLeftViewRef = useRef(false);
   const [revealed, setRevealed] = useState(false);
   const [detailsVisible, setDetailsVisible] = useState(false);
   const [replayKey, setReplayKey] = useState(0);
@@ -69,15 +71,28 @@ export default function Hero() {
   }, [revealed]);
 
   useEffect(() => {
+    const el = heroRef.current;
+    if (!el) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const interval = setInterval(() => {
-      handleReplay();
-    }, 10000);
-    return () => clearInterval(interval);
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.intersectionRatio === 0) {
+          hasLeftViewRef.current = true;
+        } else if (hasLeftViewRef.current && entry.intersectionRatio >= 0.5) {
+          hasLeftViewRef.current = false;
+          handleReplay();
+        }
+      },
+      { threshold: [0, 0.5] }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
   }, [handleReplay]);
 
   return (
-    <main className="hero">
+    <main ref={heroRef} className="hero">
       {/* Soft blurred spotlight, drifting orange blobs, breathing glow, streaks, haze, burst, grain & vignette */}
       <div className="hero__spotlight" aria-hidden="true" />
       <div className="hero__blobs" aria-hidden="true">

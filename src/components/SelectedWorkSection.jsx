@@ -15,6 +15,8 @@ export default function SelectedWorkSection() {
   const [isDragging, setIsDragging] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
   const startXRef = useRef(0);
+  const startYRef = useRef(0);
+  const lockDirRef = useRef(null);
 
   const goTo = useCallback(
     (index) => {
@@ -35,21 +37,35 @@ export default function SelectedWorkSection() {
   const handlePointerDown = (e) => {
     setIsDragging(true);
     startXRef.current = e.clientX;
-    e.currentTarget.setPointerCapture?.(e.pointerId);
+    startYRef.current = e.clientY;
+    lockDirRef.current = null;
   };
 
   const handlePointerMove = (e) => {
     if (!isDragging) return;
-    setDragX(e.clientX - startXRef.current);
+    const dx = e.clientX - startXRef.current;
+    const dy = e.clientY - startYRef.current;
+
+    if (!lockDirRef.current) {
+      if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+      lockDirRef.current = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
+    }
+
+    if (lockDirRef.current === 'x') {
+      setDragX(dx);
+    }
   };
 
   const handlePointerUp = () => {
     if (!isDragging) return;
-    if (dragX < -50) {
-      goTo(active + 1);
-    } else if (dragX > 50) {
-      goTo(active - 1);
+    if (lockDirRef.current === 'x') {
+      if (dragX < -50) {
+        goTo(active + 1);
+      } else if (dragX > 50) {
+        goTo(active - 1);
+      }
     }
+    lockDirRef.current = null;
     setIsDragging(false);
     setDragX(0);
   };
