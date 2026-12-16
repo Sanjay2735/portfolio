@@ -578,18 +578,18 @@ body {
 
   .person {
     position: relative;
-    left: auto;
+    left: 50%;
     bottom: auto;
-    transform: none;
+    transform: translateX(-50%);
     flex: 1;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 112%;
+    width: 108%;
     max-width: none;
     height: auto;
     aspect-ratio: 1152 / 1080;
-    margin: 0 0 0 -6%;
+    margin: 0;
     order: 2;
   }
 
