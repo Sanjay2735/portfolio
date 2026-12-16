@@ -613,6 +613,18 @@ body {
     font-size: clamp(5.2rem, 28vw, 8.8rem);
   }
 
+  .person-pos {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    transform: none;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    order: 2;
+  }
+
   .person {
     position: relative;
     left: auto;
@@ -626,7 +638,6 @@ body {
     max-width: 440px;
     height: 46dvh;
     margin: 0 auto;
-    order: 2;
   }
 
   .intro {

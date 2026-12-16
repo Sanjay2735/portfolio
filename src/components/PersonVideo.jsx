@@ -223,8 +223,9 @@ export default function PersonVideo({ onRevealTime, onProgress, replayKey }) {
   }, [cancelWatch, replayKey, scheduleWatch, startCanvasKey, useCanvas]);
 
   return (
-    <div className="person">
-      <video
+    <div className="person-pos">
+      <div className="person">
+        <video
         ref={videoRef}
         src={useCanvas ? '/assets/man-green.mp4' : '/assets/man.webm'}
         muted
@@ -234,6 +235,7 @@ export default function PersonVideo({ onRevealTime, onProgress, replayKey }) {
         style={useCanvas ? { display: 'none' } : undefined}
       />
       <canvas ref={canvasRef} aria-hidden="true" hidden={!useCanvas} />
+      </div>
     </div>
   );
 }
