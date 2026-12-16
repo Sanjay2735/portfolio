@@ -1,0 +1,93 @@
+export const portfolio = {
+  profile: {
+    firstName: 'ALEX',
+    lastName: 'MORGAN',
+    greeting: "HELLO I'M",
+    role: 'Full Stack Developer',
+    tagline: 'B.Tech CSE / Full Stack Developer',
+    status: 'Open to opportunities',
+    intro: 'Final-year student building web apps with React, Node.js and MongoDB.',
+    avatar: '/assets/avatar.png',
+  },
+  stats: [
+    { value: '2+', label: 'Internships Completed' },
+    { value: '3+', label: 'Featured Projects' },
+    { value: '8.0', label: 'CGPA' },
+  ],
+  projects: [
+    {
+      title: 'ShopEase',
+      type: 'E-commerce App',
+      stack: 'React, Node.js, MongoDB',
+      description: 'Online store with cart, payments and admin panel.',
+    },
+    {
+      title: 'TaskBoard',
+      type: 'Team Management',
+      stack: 'React, Express, MySQL',
+      description: 'Kanban board with roles and reports.',
+    },
+    {
+      title: 'ChatNow',
+      type: 'Realtime Chat',
+      stack: 'React, Socket.io',
+      description: 'Instant messaging with group rooms.',
+    },
+  ],
+  expertise: [
+    { title: 'Frontend', items: 'React, HTML, CSS, Tailwind' },
+    { title: 'Backend', items: 'Node.js, Express, REST APIs' },
+    { title: 'Database', items: 'MongoDB, MySQL' },
+    { title: 'Tools', items: 'Git, Postman, Figma, Vercel' },
+  ],
+  experience: [
+    {
+      role: 'Full Stack Intern',
+      company: 'Demo Tech',
+      duration: '2 months',
+      work: 'Built dashboard pages and APIs.',
+    },
+    {
+      role: 'Backend Intern',
+      company: 'Sample Labs',
+      duration: '1 month',
+      work: 'Developed product order modules.',
+    },
+  ],
+  education: {
+    degree: 'B.Tech CSE',
+    college: 'Demo Engineering College',
+    year: '2027',
+  },
+  certifications: [
+    'Sample Web Development Certificate',
+    'Sample Cloud Basics Certificate',
+  ],
+  skills: [
+    'JavaScript',
+    'Java',
+    'Python',
+    'React',
+    'Node.js',
+    'MongoDB',
+    'Git',
+    'Agile',
+  ],
+  coreSkills: [
+    { name: 'JavaScript', desc: 'Interactive UI logic and async API flows.' },
+    { name: 'Java', desc: 'Object-oriented systems and core DSA.' },
+    { name: 'Python', desc: 'Scripting, automation and problem solving.' },
+    { name: 'React', desc: 'Component-driven single-page web apps.' },
+    { name: 'Node.js', desc: 'Scalable server-side runtime and services.' },
+    { name: 'MongoDB', desc: 'Flexible NoSQL schemas and queries.' },
+    { name: 'Git', desc: 'Version control, branching and collaboration.' },
+    { name: 'Agile', desc: 'Iterative sprints and team delivery.' },
+  ],
+  vision: 'To build simple, reliable products that solve real problems.',
+  contact: {
+    email: 'alex@example.com',
+    phone: '+91 00000 00000',
+    linkedin: 'https://linkedin.com/in/your-id',
+    github: 'https://github.com/your-id',
+  },
+};
