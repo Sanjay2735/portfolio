@@ -618,15 +618,13 @@ body {
     left: auto;
     bottom: auto;
     transform: none;
-    flex: 1;
+    flex: 0 0 auto;
     display: flex;
     align-items: center;
     justify-content: center;
     width: 100%;
-    max-width: 540px;
-    min-height: 48dvh;
-    height: auto;
-    aspect-ratio: 1152 / 1080;
+    max-width: 440px;
+    height: 46dvh;
     margin: 0 auto;
     order: 2;
   }
