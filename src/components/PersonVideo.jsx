@@ -130,7 +130,7 @@ export default function PersonVideo({ onRevealTime, onProgress, replayKey }) {
 
     const onPointerDown = () => {
       if (isMountedRef.current) {
-        video.play().catch(() => {});
+        video.play().catch(() => { });
       }
     };
 
@@ -209,7 +209,7 @@ export default function PersonVideo({ onRevealTime, onProgress, replayKey }) {
 
     const onSeeked = () => {
       if (!isMountedRef.current) return;
-      video.play().catch(() => {});
+      video.play().catch(() => { });
       scheduleWatch();
       if (useCanvas) startCanvasKey();
     };
@@ -226,15 +226,15 @@ export default function PersonVideo({ onRevealTime, onProgress, replayKey }) {
     <div className="person-pos">
       <div className="person">
         <video
-        ref={videoRef}
-        src={useCanvas ? '/assets/man-green.mp4' : '/assets/man.webm'}
-        muted
-        playsInline
-        preload="auto"
-        aria-hidden="true"
-        style={useCanvas ? { display: 'none' } : undefined}
-      />
-      <canvas ref={canvasRef} aria-hidden="true" hidden={!useCanvas} />
+          ref={videoRef}
+          src={useCanvas ? '/assets/man-green.mp4' : '/assets/man.webm'}
+          muted
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+          style={useCanvas ? { display: 'none' } : undefined}
+        />
+        <canvas ref={canvasRef} aria-hidden="true" hidden={!useCanvas} />
       </div>
     </div>
   );
