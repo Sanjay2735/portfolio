@@ -611,17 +611,12 @@ body {
   }
 
   .name-wrap {
-    position: relative;
-    top: auto;
-    left: auto;
-    right: auto;
-    margin-top: 20px;
-    padding: 0 12px;
-    order: 2;
+    top: 92px;
+    padding: 0 8px;
   }
 
   .name {
-    font-size: clamp(3.2rem, 15vw, 3.85rem);
+    font-size: clamp(5.2rem, 28vw, 8.8rem);
   }
 
   .person-pos {
@@ -634,12 +629,12 @@ body {
     aspect-ratio: auto;
     width: 100%;
     height: auto;
-    margin-top: 12px;
+    margin-top: clamp(100px, 16dvh, 145px);
     display: flex;
     justify-content: center;
     align-items: center;
     overflow: hidden;
-    order: 3;
+    order: 2;
   }
 
   .person {
@@ -652,7 +647,7 @@ body {
     align-items: center;
     justify-content: center;
     width: 100%;
-    max-width: 360px;
+    max-width: 440px;
     height: auto;
     aspect-ratio: 1152 / 1080;
     margin: 0 auto;
@@ -664,22 +659,10 @@ body {
     right: auto;
     top: auto;
     bottom: auto;
-    margin-top: 14px;
+    margin-top: 20px;
     padding: 0 20px;
     max-width: none;
-    order: 4;
-  }
-
-  .hero__ctas {
-    order: 5;
-  }
-
-  .hero__chips {
-    order: 6;
-  }
-
-  .hero__socials {
-    order: 7;
+    order: 3;
   }
 
   .intro h2 {
