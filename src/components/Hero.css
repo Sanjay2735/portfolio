@@ -163,7 +163,7 @@ body {
 }
 
 /* ---------- person (layer 2, z-index 2) ---------- */
-.person {
+.person-pos {
   position: absolute;
   bottom: 0;
   left: 50%;
@@ -172,6 +172,13 @@ body {
   height: 91svh;
   aspect-ratio: 1152 / 1080;
   z-index: 2;
+  pointer-events: none;
+}
+
+.person {
+  position: relative;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
 }
 
@@ -582,8 +589,7 @@ body {
 @media (max-width: 767px) {
   .hero {
     height: auto;
-    min-height: 100vh;
-    min-height: 100dvh;
+    min-height: 0;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
@@ -605,7 +611,7 @@ body {
   }
 
   .name-wrap {
-    top: 18vh;
+    top: 23vh;
     padding: 0 8px;
   }
 
@@ -616,13 +622,18 @@ body {
   .person-pos {
     position: relative;
     left: auto;
+    right: auto;
     bottom: auto;
+    top: auto;
     transform: none;
+    aspect-ratio: auto;
     width: 100%;
-    margin-top: clamp(78px, 13dvh, 110px);
+    height: auto;
+    margin-top: clamp(100px, 16dvh, 145px);
     display: flex;
     justify-content: center;
     align-items: center;
+    overflow: hidden;
     order: 2;
   }
 
@@ -635,9 +646,10 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 100%;
-    max-width: 440px;
-    height: 46dvh;
+    width: 115%;
+    max-width: 506px;
+    height: auto;
+    aspect-ratio: 1152 / 1080;
     margin: 0 auto;
   }
 
@@ -647,8 +659,8 @@ body {
     right: auto;
     top: auto;
     bottom: auto;
-    margin-top: auto;
-    padding: 8px 20px 0;
+    margin-top: 20px;
+    padding: 0 20px;
     max-width: none;
     order: 3;
   }
@@ -994,5 +1006,7 @@ body {
     animation: none;
   }
 }
+
+
 
 
