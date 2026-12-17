@@ -646,8 +646,8 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 115%;
-    max-width: 506px;
+    width: 100%;
+    max-width: 440px;
     height: auto;
     aspect-ratio: 1152 / 1080;
     margin: 0 auto;
